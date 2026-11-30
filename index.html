@@ -53,6 +53,18 @@
       border-bottom: 1px solid var(--border);
     }
 
+    /* 상단 헤더 하단 스크롤 진행 바 */
+    #scroll-progress {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background-color: #ffffff;
+      z-index: 101;
+      transition: width 0.06s linear;
+    }
+
     .nav-inner {
       max-width: 1040px;
       margin: 0 auto;
@@ -594,6 +606,7 @@
         <a href="#contact">Contact</a>
       </nav>
     </div>
+    <div id="scroll-progress"></div>
   </header>
 
   <main>
@@ -792,6 +805,15 @@
   </div>
 
   <script>
+    // 상단 스크롤 진행 바 업데이트
+    const progressBar = document.getElementById("scroll-progress");
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = scrollPercent + "%";
+    });
+
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
