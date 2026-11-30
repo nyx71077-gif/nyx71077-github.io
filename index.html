@@ -261,6 +261,23 @@
       color: var(--text-muted);
     }
 
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .skill-tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
     .exp-list {
       border-top: 1px solid var(--border);
     }
@@ -406,6 +423,7 @@
       <a href="#" class="logo">SEUNGHYUN JUNG</a>
       <nav class="nav-links">
         <a href="#about">About</a>
+        <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
         <a href="#guide">Guide</a>
@@ -447,8 +465,56 @@
       </div>
     </section>
 
+    <section id="skills" class="fade-in">
+      <span class="eyebrow">01 / SKILLS</span>
+      <h2 class="section-title">활용 역량 및 기술</h2>
+      <div class="grid-2">
+        <div class="card">
+          <span class="card-tag">PROGRAMMING · 01</span>
+          <h3>C Language</h3>
+          <p>구조체·포인터 기반의 기초 알고리즘을 구현하고, 하드웨어·임베디드 제어의 기본 로직을 다룹니다.</p>
+          <div class="skill-tags">
+            <span class="skill-tag">C</span>
+            <span class="skill-tag">Algorithm</span>
+            <span class="skill-tag">Embedded Basics</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-tag">PROGRAMMING · 02</span>
+          <h3>Python</h3>
+          <p>간단한 데이터 처리, 자동화 스크립트 작성 및 AI·SW 기초 실습 코드 구현에 활용합니다.</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Automation</span>
+            <span class="skill-tag">AIoT Basics</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-tag">DESIGN · 03</span>
+          <h3>3D CAD</h3>
+          <p>센서 및 보드 수납을 고려한 IoT 디바이스 외형 기구 설계와 조립 공차 검증 모델링을 수행합니다.</p>
+          <div class="skill-tags">
+            <span class="skill-tag">3D Modeling</span>
+            <span class="skill-tag">Enclosure Design</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-tag">DOCUMENTATION · 04</span>
+          <h3>Tech Docs &amp; Archive</h3>
+          <p>공학 보고서, 교육 실습 교안, 학생회 예산·공문서 양식을 표준화해 명확하게 기록합니다.</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Technical Writing</span>
+            <span class="skill-tag">Operation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="projects" class="fade-in">
-      <span class="eyebrow">01 / PROJECTS</span>
+      <span class="eyebrow">02 / PROJECTS</span>
       <h2 class="section-title">프로젝트</h2>
       <div class="grid-2">
         <div class="card">
@@ -475,7 +541,7 @@
     </section>
 
     <section id="experience" class="fade-in">
-      <span class="eyebrow">02 / EXPERIENCE</span>
+      <span class="eyebrow">03 / EXPERIENCE</span>
       <h2 class="section-title">경험 및 학력</h2>
       <div class="exp-list">
         <div class="exp-item">
@@ -502,7 +568,7 @@
     </section>
 
     <section id="guide" class="fade-in">
-      <span class="eyebrow">03 / GUIDE</span>
+      <span class="eyebrow">04 / GUIDE</span>
       <h2 class="section-title">후배를 위한 포트폴리오 팁</h2>
       <details>
         <summary>대회 수상 이력이 없어도 포트폴리오를 쓸 수 있나요?</summary>
@@ -515,7 +581,7 @@
     </section>
 
     <section id="contact" class="fade-in">
-      <span class="eyebrow">04 / CONTACT</span>
+      <span class="eyebrow">05 / CONTACT</span>
       <h2 class="section-title">연락처</h2>
       <div class="grid-2">
         <div class="contact-card">
