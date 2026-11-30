@@ -383,6 +383,10 @@
       line-height: 1.55;
     }
 
+    .modal-sub-card p:empty {
+      display: none;
+    }
+
     .skill-tags {
       display: flex;
       flex-wrap: wrap;
@@ -633,7 +637,7 @@
 
       <div class="wheel-container">
         <svg class="skill-wheel-svg" viewBox="0 0 420 420" aria-label="4분할 핵심 역량 다이어그램">
-          <!-- 조각 1: 우측 상단 (개발 역량) -->
+          <!-- 조각 1: 우측 상단 (개발) -->
           <g class="wheel-slice" onclick="openSkillModal('dev')" role="button" tabindex="0">
             <path d="M 215 20 A 190 190 0 0 1 400 205 L 300 205 A 90 90 0 0 0 215 120 Z" />
             <text x="308" y="106" text-anchor="middle" font-size="15" font-weight="700">개발</text>
@@ -645,7 +649,7 @@
           <g class="wheel-slice" onclick="openSkillModal('hw')" role="button" tabindex="0">
             <path d="M 400 215 A 190 190 0 0 1 215 400 L 215 300 A 90 90 0 0 0 300 215 Z" />
             <text x="308" y="294" text-anchor="middle" font-size="15" font-weight="700">하드웨어</text>
-            <text x="308" y="314" text-anchor="middle" font-size="11" fill="#9ca3af">Arduino</text>
+            <text x="308" y="314" text-anchor="middle" font-size="11" fill="#9ca3af">Arduino · RPi</text>
             <text x="308" y="330" text-anchor="middle" font-size="11" fill="#9ca3af">3D Modeling</text>
           </g>
 
@@ -816,11 +820,11 @@
         items: [
           {
             name: 'C / Python',
-            desc: 
+            desc: '포인터·구조체 기반의 기초 알고리즘 구현 및 데이터 처리·자동화 스크립트 작성'
           },
           {
             name: 'HTML & 바이브코딩 (Vibe Coding)',
-            desc: 
+            desc: '웹 마크업 구조 이해를 바탕으로 AI 도구를 활용한 빠른 프로토타입 및 웹 페이지 구현'
           }
         ],
         tags: ['C Language', 'Python', 'HTML/CSS', 'Vibe Coding']
@@ -831,13 +835,14 @@
         items: [
           {
             name: 'Arduino & Raspberry Pi',
-            desc: 
+            desc: '센서·액추에이터 제어 및 임베디드 보드 기반 IoT 시스템 기초 프로토타이핑'
           },
           {
             name: '3D Modeling (3D CAD)',
-            desc: 
+            desc: '센서와 보드를 수납하는 기구 외형 설계 및 조립 공차 검증 모델링'
+          }
         ],
-        tags: ['Arduino','Raspberry Pi', '3D Modeling', '3D CAD', 'IoT Prototyping']
+        tags: ['Arduino', 'Raspberry Pi', '3D Modeling', '3D CAD', 'IoT Prototyping']
       },
       docs: {
         eyebrow: 'COMPETENCY · 03 / DOCUMENTATION',
@@ -845,11 +850,11 @@
         items: [
           {
             name: '기술 문서 및 교육 교안 작성',
-            desc: 
+            desc: '설계·실험 과정을 정리한 공학 보고서 및 기초 실습 가이드북 제작'
           },
           {
             name: '행정 문서 표준화 및 아카이빙',
-            desc: 
+            desc: '회의록·공문서·예산 정산 시트 표준화 및 프로젝트 기록 관리'
           }
         ],
         tags: ['Tech Docs', 'Technical Writing', 'Archive', 'Standardization']
@@ -860,11 +865,11 @@
         items: [
           {
             name: '프로젝트 및 행사 기획',
-            desc: 
+            desc: '창업 경진대회 및 교내 행사의 실행 계획 수립과 일정 관리'
           },
           {
             name: '조직 협업 및 리더십',
-            desc: 
+            desc: '학생회 사무국, 교육봉사단, ROTC 활동을 통한 팀 소통 및 운영'
           }
         ],
         tags: ['Planning', 'Operation', 'Leadership', 'Collaboration']
