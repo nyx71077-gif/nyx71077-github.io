@@ -13,8 +13,43 @@
       --border: rgba(255, 255, 255, 0.09);
       --border-strong: rgba(255, 255, 255, 0.22);
       --text-main: #f3f4f6;
+      --text-strong: #ffffff;
       --text-muted: #9ca3af;
+      --header-bg: rgba(12, 13, 15, 0.85);
+      --grid-line: rgba(255, 255, 255, 0.02);
+      --accent-bg: #ffffff;
+      --accent-text: #0c0d0f;
+      --accent-hover: #e5e7eb;
+      --wheel-slice: #1c1f26;
+      --wheel-slice-hover: #2a2f3a;
+      --wheel-stroke: rgba(255, 255, 255, 0.25);
+      --wheel-stroke-hover: #ffffff;
+      --tag-bg: rgba(255, 255, 255, 0.06);
+      --btn-ghost-hover: rgba(255, 255, 255, 0.1);
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* 라이트(화이트) 모드 변수 */
+    html[data-theme="light"] {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --surface-hover: #f1f3f5;
+      --border: rgba(0, 0, 0, 0.09);
+      --border-strong: rgba(0, 0, 0, 0.22);
+      --text-main: #1f2937;
+      --text-strong: #111827;
+      --text-muted: #4b5563;
+      --header-bg: rgba(248, 249, 250, 0.88);
+      --grid-line: rgba(0, 0, 0, 0.03);
+      --accent-bg: #111827;
+      --accent-text: #ffffff;
+      --accent-hover: #374151;
+      --wheel-slice: #ffffff;
+      --wheel-slice-hover: #f1f3f5;
+      --wheel-stroke: rgba(0, 0, 0, 0.18);
+      --wheel-stroke-hover: #111827;
+      --tag-bg: rgba(0, 0, 0, 0.05);
+      --btn-ghost-hover: rgba(0, 0, 0, 0.06);
     }
 
     * {
@@ -33,9 +68,10 @@
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.65;
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
       background-size: 48px 48px;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     a {
@@ -49,8 +85,9 @@
       z-index: 100;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      background: rgba(12, 13, 15, 0.85);
+      background: var(--header-bg);
       border-bottom: 1px solid var(--border);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     /* 상단 헤더 하단 스크롤 진행 바 */
@@ -60,7 +97,7 @@
       left: 0;
       width: 0%;
       height: 2px;
-      background-color: #ffffff;
+      background-color: var(--text-strong);
       z-index: 101;
       transition: width 0.06s linear;
     }
@@ -72,6 +109,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
     }
 
     .logo {
@@ -79,6 +117,13 @@
       font-weight: 700;
       font-size: 0.92rem;
       letter-spacing: 0.06em;
+      color: var(--text-strong);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
     }
 
     .nav-links {
@@ -93,7 +138,28 @@
     }
 
     .nav-links a:hover {
-      color: var(--text-main);
+      color: var(--text-strong);
+    }
+
+    .theme-toggle {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-strong);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      background: var(--surface-hover);
     }
 
     main {
@@ -142,7 +208,7 @@
       font-weight: 700;
       line-height: 1.2;
       letter-spacing: -0.03em;
-      color: #ffffff;
+      color: var(--text-strong);
       margin-bottom: 20px;
     }
 
@@ -164,24 +230,25 @@
       border-radius: 6px;
       font-size: 0.88rem;
       font-weight: 600;
-      transition: background 0.2s ease, border-color 0.2s ease;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
       border: 1px solid var(--border-strong);
       cursor: pointer;
     }
 
     .btn-primary {
-      background: #ffffff;
-      color: #0c0d0f;
-      border-color: #ffffff;
+      background: var(--accent-bg);
+      color: var(--accent-text);
+      border-color: var(--accent-bg);
     }
 
     .btn-primary:hover {
-      background: #e5e7eb;
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
     }
 
     .btn-secondary {
       background: transparent;
-      color: #ffffff;
+      color: var(--text-strong);
     }
 
     .btn-secondary:hover {
@@ -200,6 +267,7 @@
     .metric-box {
       background: var(--bg);
       padding: 22px 24px;
+      transition: background-color 0.25s ease;
     }
 
     .metric-num {
@@ -207,7 +275,7 @@
       font-size: 1.35rem;
       font-weight: 700;
       margin-bottom: 4px;
-      color: #ffffff;
+      color: var(--text-strong);
     }
 
     .metric-label {
@@ -230,7 +298,7 @@
       font-size: 1.65rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: #ffffff;
+      color: var(--text-strong);
       margin-bottom: 12px;
     }
 
@@ -250,6 +318,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 48px 24px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .skill-wheel-svg {
@@ -264,22 +333,38 @@
     }
 
     .wheel-slice path {
-      fill: #1c1f26;
-      stroke: rgba(255, 255, 255, 0.25);
+      fill: var(--wheel-slice);
+      stroke: var(--wheel-stroke);
       stroke-width: 1.5;
       transition: fill 0.25s ease, stroke 0.25s ease, transform 0.25s ease;
       transform-origin: 210px 210px;
     }
 
     .wheel-slice:hover path {
-      fill: #2a2f3a;
-      stroke: #ffffff;
+      fill: var(--wheel-slice-hover);
+      stroke: var(--wheel-stroke-hover);
     }
 
     .wheel-slice text {
       pointer-events: none;
-      fill: #ffffff;
+      fill: var(--text-strong);
       font-family: 'Pretendard', sans-serif;
+    }
+
+    .wheel-slice text.sub-label,
+    .wheel-hub-sub {
+      fill: var(--text-muted);
+    }
+
+    .wheel-hub-circle {
+      fill: var(--bg);
+      stroke: var(--border-strong);
+      stroke-width: 1.5;
+      transition: fill 0.25s ease, stroke 0.25s ease;
+    }
+
+    .wheel-hub-title {
+      fill: var(--text-strong);
     }
 
     .wheel-hint {
@@ -295,7 +380,7 @@
       position: fixed;
       inset: 0;
       z-index: 999;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(0, 0, 0, 0.65);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       display: none;
@@ -349,8 +434,8 @@
     }
 
     .modal-close:hover {
-      color: #ffffff;
-      border-color: #ffffff;
+      color: var(--text-strong);
+      border-color: var(--text-strong);
     }
 
     .modal-eyebrow {
@@ -364,7 +449,7 @@
     .modal-title {
       font-size: 1.45rem;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--text-strong);
       margin-bottom: 20px;
     }
 
@@ -385,7 +470,7 @@
     .modal-sub-card h4 {
       font-size: 1rem;
       font-weight: 600;
-      color: #ffffff;
+      color: var(--text-strong);
       margin-bottom: 6px;
     }
 
@@ -409,7 +494,7 @@
       font-family: var(--mono);
       font-size: 0.74rem;
       color: var(--text-main);
-      background: rgba(255, 255, 255, 0.06);
+      background: var(--tag-bg);
       border: 1px solid var(--border);
       padding: 4px 10px;
       border-radius: 4px;
@@ -446,7 +531,7 @@
       font-size: 1.15rem;
       font-weight: 600;
       margin-bottom: 8px;
-      color: #ffffff;
+      color: var(--text-strong);
     }
 
     .card p {
@@ -475,7 +560,7 @@
 
     .exp-org {
       font-weight: 600;
-      color: #ffffff;
+      color: var(--text-strong);
     }
 
     .exp-desc {
@@ -488,13 +573,14 @@
       border-radius: 6px;
       padding: 16px 20px;
       margin-bottom: 10px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     summary {
       cursor: pointer;
       font-weight: 600;
       font-size: 0.95rem;
-      color: #ffffff;
+      color: var(--text-strong);
     }
 
     details p {
@@ -533,7 +619,7 @@
       font-family: var(--mono);
       font-size: 1.05rem;
       font-weight: 600;
-      color: #ffffff;
+      color: var(--text-strong);
     }
 
     .contact-actions {
@@ -548,23 +634,24 @@
       font-weight: 600;
       border: 1px solid var(--border-strong);
       background: transparent;
-      color: #ffffff;
+      color: var(--text-strong);
       cursor: pointer;
       transition: background 0.2s;
     }
 
     .btn-sm:hover {
-      background: rgba(255, 255, 255, 0.1);
+      background: var(--btn-ghost-hover);
     }
 
     .btn-sm-white {
-      background: #ffffff;
-      color: #0c0d0f;
-      border-color: #ffffff;
+      background: var(--accent-bg);
+      color: var(--accent-text);
+      border-color: var(--accent-bg);
     }
 
     .btn-sm-white:hover {
-      background: #e5e7eb;
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
     }
 
     footer {
@@ -597,14 +684,20 @@
   <header>
     <div class="nav-inner">
       <a href="#" class="logo">SEUNGHYUN JUNG</a>
-      <nav class="nav-links">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#guide">Guide</a>
-        <a href="#contact">Contact</a>
-      </nav>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#guide">Guide</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button type="button" class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="테마 전환">
+          <span id="themeIcon">☀</span>
+          <span id="themeText">LIGHT</span>
+        </button>
+      </div>
     </div>
     <div id="scroll-progress"></div>
   </header>
@@ -612,7 +705,7 @@
   <main>
     <section class="hero fade-in" id="about">
       <div class="hero-banner">
-        <img src="banner.png" alt="SEUNGHYUN JUNG PORTFOLIO" onerror="this.parentElement.style.display='none'" />
+        <img id="heroBannerImg" src="banner.png" alt="SEUNGHYUN JUNG PORTFOLIO" onerror="this.parentElement.style.display='none'" />
       </div>
 
       <span class="eyebrow">SOONCHUNHYANG UNIV. · AIoT</span>
@@ -654,38 +747,38 @@
           <g class="wheel-slice" onclick="openSkillModal('dev')" role="button" tabindex="0">
             <path d="M 215 20 A 190 190 0 0 1 400 205 L 300 205 A 90 90 0 0 0 215 120 Z" />
             <text x="308" y="106" text-anchor="middle" font-size="15" font-weight="700">개발</text>
-            <text x="308" y="126" text-anchor="middle" font-size="11" fill="#9ca3af">C / Python / HTML</text>
-            <text x="308" y="142" text-anchor="middle" font-size="11" fill="#9ca3af">바이브코딩</text>
+            <text class="sub-label" x="308" y="126" text-anchor="middle" font-size="11">C / Python / HTML</text>
+            <text class="sub-label" x="308" y="142" text-anchor="middle" font-size="11">바이브코딩</text>
           </g>
 
           <!-- 조각 2: 우측 하단 (하드웨어) -->
           <g class="wheel-slice" onclick="openSkillModal('hw')" role="button" tabindex="0">
             <path d="M 400 215 A 190 190 0 0 1 215 400 L 215 300 A 90 90 0 0 0 300 215 Z" />
             <text x="308" y="294" text-anchor="middle" font-size="15" font-weight="700">하드웨어</text>
-            <text x="308" y="314" text-anchor="middle" font-size="11" fill="#9ca3af">Arduino · RPi</text>
-            <text x="308" y="330" text-anchor="middle" font-size="11" fill="#9ca3af">3D Modeling</text>
+            <text class="sub-label" x="308" y="314" text-anchor="middle" font-size="11">Arduino · RPi</text>
+            <text class="sub-label" x="308" y="330" text-anchor="middle" font-size="11">3D Modeling</text>
           </g>
 
           <!-- 조각 3: 좌측 하단 (문서 역량) -->
           <g class="wheel-slice" onclick="openSkillModal('docs')" role="button" tabindex="0">
             <path d="M 205 400 A 190 190 0 0 1 20 215 L 120 215 A 90 90 0 0 0 205 300 Z" />
             <text x="112" y="294" text-anchor="middle" font-size="15" font-weight="700">문서 역량</text>
-            <text x="112" y="314" text-anchor="middle" font-size="11" fill="#9ca3af">Tech Docs</text>
-            <text x="112" y="330" text-anchor="middle" font-size="11" fill="#9ca3af">행정 아카이빙</text>
+            <text class="sub-label" x="112" y="314" text-anchor="middle" font-size="11">Tech Docs</text>
+            <text class="sub-label" x="112" y="330" text-anchor="middle" font-size="11">행정 아카이빙</text>
           </g>
 
           <!-- 조각 4: 좌측 상단 (기획 · 운영) -->
           <g class="wheel-slice" onclick="openSkillModal('planning')" role="button" tabindex="0">
             <path d="M 20 205 A 190 190 0 0 1 205 20 L 205 120 A 90 90 0 0 0 120 205 Z" />
             <text x="112" y="106" text-anchor="middle" font-size="15" font-weight="700">기획 · 운영</text>
-            <text x="112" y="126" text-anchor="middle" font-size="11" fill="#9ca3af">프로젝트 기획</text>
-            <text x="112" y="142" text-anchor="middle" font-size="11" fill="#9ca3af">리더십 · 협업</text>
+            <text class="sub-label" x="112" y="126" text-anchor="middle" font-size="11">프로젝트 기획</text>
+            <text class="sub-label" x="112" y="142" text-anchor="middle" font-size="11">리더십 · 협업</text>
           </g>
 
           <!-- 중앙 허브 원 -->
-          <circle cx="210" cy="210" r="78" fill="#0c0d0f" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" />
-          <text x="210" y="204" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700" letter-spacing="0.05em">AIoT</text>
-          <text x="210" y="224" text-anchor="middle" fill="#9ca3af" font-size="11">CORE SKILLS</text>
+          <circle class="wheel-hub-circle" cx="210" cy="210" r="78" />
+          <text class="wheel-hub-title" x="210" y="204" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="0.05em">AIoT</text>
+          <text class="wheel-hub-sub" x="210" y="224" text-anchor="middle" font-size="11">CORE SKILLS</text>
         </svg>
 
         <div class="wheel-hint">[ CLICK EACH QUADRANT TO VIEW DETAILS ]</div>
@@ -805,6 +898,45 @@
   </div>
 
   <script>
+    // 테마 전환 (다크 모드 / 화이트 모드 + 배너 이미지 교체)
+    const DARK_BANNER = "banner.png";
+    const LIGHT_BANNER = "banner-light.png";
+
+    function applyTheme(theme) {
+      const root = document.documentElement;
+      const bannerImg = document.getElementById("heroBannerImg");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeText = document.getElementById("themeText");
+
+      if (theme === "light") {
+        root.setAttribute("data-theme", "light");
+        if (bannerImg) {
+          bannerImg.parentElement.style.display = "block";
+          bannerImg.src = LIGHT_BANNER;
+        }
+        themeIcon.innerText = "☾";
+        themeText.innerText = "DARK";
+      } else {
+        root.removeAttribute("data-theme");
+        if (bannerImg) {
+          bannerImg.parentElement.style.display = "block";
+          bannerImg.src = DARK_BANNER;
+        }
+        themeIcon.innerText = "☀";
+        themeText.innerText = "LIGHT";
+      }
+      localStorage.setItem("portfolio-theme", theme);
+    }
+
+    function toggleTheme() {
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
+      applyTheme(isLight ? "dark" : "light");
+    }
+
+    // 저장된 테마가 있으면 초기 적용 (기본값: dark)
+    const savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+    applyTheme(savedTheme);
+
     // 상단 스크롤 진행 바 업데이트
     const progressBar = document.getElementById("scroll-progress");
     window.addEventListener("scroll", () => {
