@@ -228,45 +228,39 @@
       margin-bottom: 36px;
     }
 
-    /* 반원형 역량 휠 레이아웃 */
-    .wheel-wrapper {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+    /* 4분할 원형 역량 휠 (단독 중앙 배치) */
+    .wheel-container {
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 32px;
+      justify-content: center;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 36px 28px;
-    }
-
-    .wheel-svg-box {
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      padding: 48px 24px;
     }
 
     .skill-wheel-svg {
       width: 100%;
-      max-width: 380px;
+      max-width: 440px;
       height: auto;
       overflow: visible;
     }
 
     .wheel-slice {
       cursor: pointer;
-      transition: transform 0.25s ease;
     }
 
     .wheel-slice path {
       fill: #1c1f26;
       stroke: rgba(255, 255, 255, 0.25);
       stroke-width: 1.5;
-      transition: fill 0.25s ease, stroke 0.25s ease;
+      transition: fill 0.25s ease, stroke 0.25s ease, transform 0.25s ease;
+      transform-origin: 210px 210px;
     }
 
     .wheel-slice:hover path {
-      fill: #2b303b;
+      fill: #2a2f3a;
       stroke: #ffffff;
     }
 
@@ -276,46 +270,12 @@
       font-family: 'Pretendard', sans-serif;
     }
 
-    .wheel-guide-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .wheel-guide-item {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 16px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .wheel-guide-item:hover {
-      border-color: var(--border-strong);
-      background: var(--surface-hover);
-    }
-
-    .wheel-guide-title {
-      font-weight: 600;
-      font-size: 0.98rem;
-      color: #ffffff;
-      margin-bottom: 2px;
-    }
-
-    .wheel-guide-sub {
+    .wheel-hint {
+      margin-top: 24px;
       font-family: var(--mono);
       font-size: 0.78rem;
       color: var(--text-muted);
-    }
-
-    .wheel-arrow {
-      font-family: var(--mono);
-      font-size: 0.85rem;
-      color: var(--text-muted);
+      letter-spacing: 0.04em;
     }
 
     /* 역량 상세 팝업 (Modal) */
@@ -605,10 +565,6 @@
     }
 
     @media (max-width: 768px) {
-      .wheel-wrapper {
-        grid-template-columns: 1fr;
-      }
-
       .exp-item {
         grid-template-columns: 1fr;
         gap: 4px;
@@ -669,69 +625,53 @@
       </div>
     </section>
 
-    <!-- 01 / SKILLS : 반원형 인터랙티브 휠 섹션 -->
+    <!-- 01 / SKILLS : 4분할 원형 인터랙티브 휠 -->
     <section id="skills" class="fade-in">
       <span class="eyebrow">01 / CORE COMPETENCIES</span>
       <h2 class="section-title">핵심 역량</h2>
-      <p class="section-desc">원형 다이어그램의 각 영역을 클릭하면 세부 역량 팝업이 열립니다.</p>
+      <p class="section-desc">원형 다이어그램의 각 영역을 클릭하면 세부 역량이 팝업으로 표시됩니다.</p>
 
-      <div class="wheel-wrapper">
-        <div class="wheel-svg-box">
-          <svg class="skill-wheel-svg" viewBox="0 0 360 360" aria-label="핵심 역량 다이어그램">
-            <!-- 조각 1: 상단 (언어 역량) -->
-            <g class="wheel-slice" onclick="openSkillModal('language')" role="button" tabindex="0">
-              <path d="M 140 20 A 160 160 0 0 1 276 96 L 207 137 A 80 80 0 0 0 140 100 Z" />
-              <text x="195" y="65" text-anchor="middle" font-size="13" font-weight="700">언어 역량</text>
-              <text x="195" y="83" text-anchor="middle" font-size="10" fill="#9ca3af">C / Python</text>
-            </g>
+      <div class="wheel-container">
+        <svg class="skill-wheel-svg" viewBox="0 0 420 420" aria-label="4분할 핵심 역량 다이어그램">
+          <!-- 조각 1: 우측 상단 (개발 역량) -->
+          <g class="wheel-slice" onclick="openSkillModal('dev')" role="button" tabindex="0">
+            <path d="M 215 20 A 190 190 0 0 1 400 205 L 300 205 A 90 90 0 0 0 215 120 Z" />
+            <text x="308" y="106" text-anchor="middle" font-size="15" font-weight="700">개발 역량</text>
+            <text x="308" y="126" text-anchor="middle" font-size="11" fill="#9ca3af">C / Python / HTML</text>
+            <text x="308" y="142" text-anchor="middle" font-size="11" fill="#9ca3af">바이브코딩</text>
+          </g>
 
-            <!-- 조각 2: 우측 중단 (설계 역량) -->
-            <g class="wheel-slice" onclick="openSkillModal('design')" role="button" tabindex="0">
-              <path d="M 280 103 A 160 160 0 0 1 280 257 L 210 218 A 80 80 0 0 0 210 142 Z" />
-              <text x="260" y="176" text-anchor="middle" font-size="13" font-weight="700">설계 역량</text>
-              <text x="260" y="194" text-anchor="middle" font-size="10" fill="#9ca3af">3D CAD</text>
-            </g>
+          <!-- 조각 2: 우측 하단 (하드웨어) -->
+          <g class="wheel-slice" onclick="openSkillModal('hw')" role="button" tabindex="0">
+            <path d="M 400 215 A 190 190 0 0 1 215 400 L 215 300 A 90 90 0 0 0 300 215 Z" />
+            <text x="308" y="294" text-anchor="middle" font-size="15" font-weight="700">하드웨어</text>
+            <text x="308" y="314" text-anchor="middle" font-size="11" fill="#9ca3af">Arduino</text>
+            <text x="308" y="330" text-anchor="middle" font-size="11" fill="#9ca3af">3D Modeling</text>
+          </g>
 
-            <!-- 조각 3: 하단 (문서 역량) -->
-            <g class="wheel-slice" onclick="openSkillModal('docs')" role="button" tabindex="0">
-              <path d="M 276 264 A 160 160 0 0 1 140 340 L 140 260 A 80 80 0 0 0 207 223 Z" />
-              <text x="195" y="286" text-anchor="middle" font-size="13" font-weight="700">문서 역량</text>
-              <text x="195" y="304" text-anchor="middle" font-size="10" fill="#9ca3af">Tech Docs</text>
-            </g>
+          <!-- 조각 3: 좌측 하단 (문서 역량) -->
+          <g class="wheel-slice" onclick="openSkillModal('docs')" role="button" tabindex="0">
+            <path d="M 205 400 A 190 190 0 0 1 20 215 L 120 215 A 90 90 0 0 0 205 300 Z" />
+            <text x="112" y="294" text-anchor="middle" font-size="15" font-weight="700">문서 역량</text>
+            <text x="112" y="314" text-anchor="middle" font-size="11" fill="#9ca3af">Tech Docs</text>
+            <text x="112" y="330" text-anchor="middle" font-size="11" fill="#9ca3af">행정 아카이빙</text>
+          </g>
 
-            <!-- 중앙 허브 원 -->
-            <circle cx="140" cy="180" r="68" fill="#0c0d0f" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" />
-            <text x="140" y="175" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" letter-spacing="0.04em">AIoT</text>
-            <text x="140" y="194" text-anchor="middle" fill="#9ca3af" font-size="11">CORE SKILLS</text>
-          </svg>
-        </div>
+          <!-- 조각 4: 좌측 상단 (기획 · 운영) -->
+          <g class="wheel-slice" onclick="openSkillModal('planning')" role="button" tabindex="0">
+            <path d="M 20 205 A 190 190 0 0 1 205 20 L 205 120 A 90 90 0 0 0 120 205 Z" />
+            <text x="112" y="106" text-anchor="middle" font-size="15" font-weight="700">기획 · 운영</text>
+            <text x="112" y="126" text-anchor="middle" font-size="11" fill="#9ca3af">프로젝트 기획</text>
+            <text x="112" y="142" text-anchor="middle" font-size="11" fill="#9ca3af">리더십 · 협업</text>
+          </g>
 
-        <!-- 우측 클릭 유도 리스트 (모바일 및 직관적 접근용) -->
-        <div class="wheel-guide-list">
-          <div class="wheel-guide-item" onclick="openSkillModal('language')">
-            <div>
-              <div class="wheel-guide-title">01. 언어 역량 (Programming)</div>
-              <div class="wheel-guide-sub">C Language · Python</div>
-            </div>
-            <span class="wheel-arrow">상세보기 ↗</span>
-          </div>
+          <!-- 중앙 허브 원 -->
+          <circle cx="210" cy="210" r="78" fill="#0c0d0f" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" />
+          <text x="210" y="204" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700" letter-spacing="0.05em">AIoT</text>
+          <text x="210" y="224" text-anchor="middle" fill="#9ca3af" font-size="11">CORE SKILLS</text>
+        </svg>
 
-          <div class="wheel-guide-item" onclick="openSkillModal('design')">
-            <div>
-              <div class="wheel-guide-title">02. 설계 역량 (Hardware Design)</div>
-              <div class="wheel-guide-sub">3D CAD · 기구 외형 모델링</div>
-            </div>
-            <span class="wheel-arrow">상세보기 ↗</span>
-          </div>
-
-          <div class="wheel-guide-item" onclick="openSkillModal('docs')">
-            <div>
-              <div class="wheel-guide-title">03. 문서 역량 (Documentation)</div>
-              <div class="wheel-guide-sub">Tech Docs · 행정 아카이빙</div>
-            </div>
-            <span class="wheel-arrow">상세보기 ↗</span>
-          </div>
-        </div>
+        <div class="wheel-hint">[ CLICK EACH QUADRANT TO VIEW DETAILS ]</div>
       </div>
     </section>
 
@@ -841,7 +781,7 @@
     <div class="modal-box" onclick="event.stopPropagation()">
       <button type="button" class="modal-close" onclick="closeSkillModal()" aria-label="닫기">✕</button>
       <span class="modal-eyebrow" id="modalEyebrow">COMPETENCY · 01</span>
-      <h3 class="modal-title" id="modalTitle">언어 역량</h3>
+      <h3 class="modal-title" id="modalTitle">개발 역량</h3>
       <div class="modal-list" id="modalList"></div>
       <div class="skill-tags" id="modalTags"></div>
     </div>
@@ -868,52 +808,67 @@
       });
     }
 
-    // 역량 팝업 데이터
+    // 4개 영역 팝업 데이터
     const skillData = {
-      language: {
-        eyebrow: 'COMPETENCY · 01 / PROGRAMMING',
-        title: '언어 역량 (C / Python)',
+      dev: {
+        eyebrow: 'COMPETENCY · 01 / DEVELOPMENT',
+        title: '개발 역량',
         items: [
           {
-            name: 'C Language',
-            desc: '포인터·구조체·배열 기반의 기초 알고리즘을 구현하고, 하드웨어 및 임베디드 제어의 기본 로직을 다룹니다.'
+            name: 'C / Python',
+            desc: '포인터·구조체 기반의 기초 알고리즘 구현(C)과 데이터 처리·자동화 스크립트 및 AI 기초 실습(Python)을 다룹니다.'
           },
           {
-            name: 'Python',
-            desc: '기초 데이터 처리, 반복 작업 자동화 스크립트 작성 및 AI·SW 교육봉사 실습 코드 구현에 활용합니다.'
+            name: 'HTML & 바이브코딩 (Vibe Coding)',
+            desc: '웹 표준 마크업 구조 이해를 바탕으로 AI 도구를 적극 활용해 아이디어를 빠른 프로토타입과 웹 페이지로 구현합니다.'
           }
         ],
-        tags: ['C Language', 'Python', 'Algorithm', 'Embedded Basics']
+        tags: ['C Language', 'Python', 'HTML/CSS', 'Vibe Coding']
       },
-      design: {
-        eyebrow: 'COMPETENCY · 02 / HARDWARE DESIGN',
-        title: '설계 역량 (3D CAD)',
+      hw: {
+        eyebrow: 'COMPETENCY · 02 / HARDWARE',
+        title: '하드웨어 역량',
         items: [
           {
-            name: 'IoT 기기 외형 모델링',
-            desc: '센서와 마이크로컨트롤러 보드를 안정적으로 수납하는 기구 외형을 3D CAD로 설계합니다.'
+            name: 'Arduino',
+            desc: '각종 환경·모션 센서와 액추에이터를 제어하고 시리얼 통신으로 데이터를 수집하는 기초 임베디드 회로를 구성합니다.'
           },
           {
-            name: '조립 공차 검증 및 프로토타이핑',
-            desc: '출력 및 조립 과정에서 발생하는 간섭과 공차를 계산해 실제 제작 가능한 도면으로 개선합니다.'
+            name: '3D Modeling (3D CAD)',
+            desc: '센서와 보드를 안정적으로 수납하는 기구 외형을 3D로 설계하고, 조립 공차를 계산해 시제품을 제작합니다.'
           }
         ],
-        tags: ['3D CAD', '3D Modeling', 'Enclosure Design', 'Prototyping']
+        tags: ['Arduino', '3D Modeling', '3D CAD', 'IoT Prototyping']
       },
       docs: {
         eyebrow: 'COMPETENCY · 03 / DOCUMENTATION',
-        title: '문서 역량 (Tech Docs & Archive)',
+        title: '문서 역량',
         items: [
           {
-            name: '공학 보고서 및 교육 교안 작성',
-            desc: '실험·설계 과정을 논리적으로 정리한 공학적 글쓰기와 비전공자 눈높이에 맞춘 실습 가이드북을 제작합니다.'
+            name: '기술 문서 및 교육 교안 작성',
+            desc: '설계·실험 과정을 논리적으로 정리한 공학 보고서와 비전공자 눈높이에 맞춘 실습 가이드북을 제작합니다.'
           },
           {
             name: '행정 문서 표준화 및 아카이빙',
-            desc: '학생회 사무국 운영 및 프로젝트 진행 과정의 회의록·예산 시트·공문서를 체계적으로 기록하고 관리합니다.'
+            desc: '학생회 사무국 운영 및 대회 준비 과정의 공문서·회의록·예산 정산 시트를 체계적으로 기록하고 관리합니다.'
           }
         ],
-        tags: ['Tech Docs', 'Technical Writing', 'Archive', 'Operation']
+        tags: ['Tech Docs', 'Technical Writing', 'Archive', 'Standardization']
+      },
+      planning: {
+        eyebrow: 'COMPETENCY · 04 / PLANNING & LEADERSHIP',
+        title: '기획 · 운영 역량',
+        items: [
+          {
+            name: '프로젝트 및 행사 기획',
+            desc: '창업 아이디어 경진대회 참가 및 동아리·학생회 주요 행사의 일정을 수립하고 실행 계획을 구체화합니다.'
+          },
+          {
+            name: '조직 협업 및 리더십',
+            desc: 'SW융합대학 학생회 사무국, AI 교육봉사단 멘토, ROTC 예비생도 활동을 통해 책임감 있는 팀 리딩과 소통을 수행합니다.'
+          }
+        ],
+        tags: ['Planning', 'Operation', 'Leadership', 'Collaboration']
       }
     };
 
